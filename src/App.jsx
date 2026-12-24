@@ -28,10 +28,10 @@ import { Footer } from './components/Footer';
 
 function ArticleSkeleton() {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-8 py-10 space-y-6 animate-pulse">
-      <div className="h-3.5 w-48 rounded bg-stone-200 dark:bg-slate-800" />
+    <div className="w-full max-w-3xl mx-auto px-4 sm:px-8 py-10 space-y-6 animate-pulse">
+      <div className="h-3.5 w-48 max-w-full rounded bg-stone-200 dark:bg-slate-800" />
       <div className="space-y-3 border-b border-stone-200 dark:border-slate-800 pb-6">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <div className="h-5 w-20 rounded-full bg-stone-200 dark:bg-slate-800" />
           <div className="h-5 w-24 rounded-full bg-stone-200 dark:bg-slate-800" />
         </div>
@@ -87,6 +87,11 @@ function EncyclopediaShell({ view = 'article' }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
+
+  // Close mobile sidebar drawer automatically when route changes
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [location.pathname, location.search]);
 
   // Global shortcuts: Ctrl+K / Cmd+K for Search, Esc to exit Focus Mode
   useEffect(() => {
@@ -227,26 +232,31 @@ function EncyclopediaShell({ view = 'article' }) {
   }, [isArticle, view, activeId, location.hash, articleLoading]);
 
   const handleSelect = (id, hash = '') => {
+    setSidebarOpen(false);
     const suffix = hash ? `#${encodeURIComponent(hash)}` : '';
     navigate(`/gyan/${id}${suffix}`);
   };
 
   const handleGoHome = () => {
+    setSidebarOpen(false);
     setFocusMode(false);
     navigate('/');
   };
 
   const handleOpenPanchang = () => {
+    setSidebarOpen(false);
     setFocusMode(false);
     navigate('/panchang');
   };
 
   const handleOpenKundali = () => {
+    setSidebarOpen(false);
     setFocusMode(false);
     navigate('/kundali');
   };
 
   const handleOpenExplore = (tab = 'map') => {
+    setSidebarOpen(false);
     setFocusMode(false);
     navigate(`/explore?tab=${tab}`);
   };
@@ -256,7 +266,7 @@ function EncyclopediaShell({ view = 'article' }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen w-full max-w-full flex flex-col overflow-x-clip">
       <Header
         activeId={activeId}
         isPanchangPage={isPanchang}
@@ -277,7 +287,7 @@ function EncyclopediaShell({ view = 'article' }) {
         onToggleDarkMode={() => setDarkMode((prev) => !prev)}
       />
 
-      <div className="flex flex-1">
+      <div className="flex flex-1 w-full max-w-full min-w-0">
         {!focusMode && isArticle && (
           <Sidebar
             activeId={activeId}
@@ -296,8 +306,8 @@ function EncyclopediaShell({ view = 'article' }) {
           />
         )}
 
-        <div className="flex-1 min-w-0 flex flex-col">
-          <main className="flex-1 min-w-0">
+        <div className="flex-1 w-full min-w-0 flex flex-col">
+          <main className="flex-1 w-full min-w-0">
             {isHome ? (
               <HomeHub
                 totalSubparts={flatSubparts.length}
@@ -315,7 +325,7 @@ function EncyclopediaShell({ view = 'article' }) {
             ) : articleLoading ? (
               <ArticleSkeleton />
             ) : loadError ? (
-              <div className="max-w-xl mx-auto px-4 py-16 text-center space-y-4">
+              <div className="w-full max-w-xl mx-auto px-4 py-16 text-center space-y-4">
                 <p className="text-sm text-red-700 dark:text-red-300">{loadError}</p>
                 <button
                   type="button"

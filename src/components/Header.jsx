@@ -1,5 +1,5 @@
 // src/components/Header.jsx
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import {
   Menu,
   Search,
@@ -7,207 +7,179 @@ import {
   Moon,
   Calendar,
   Sparkles,
-  Home,
   Compass,
+  Type,
 } from 'lucide-react';
 
 export function Header({
   activeId,
-  isPanchangPage,
-  isKundaliPage,
-  isExplorePage,
+  isPanchangPage = false,
+  isKundaliPage = false,
+  isExplorePage = false,
   onGoHome,
   onOpenPanchang,
   onOpenKundali,
   onOpenExplore,
   onOpenSidebar,
   onOpenSearch,
-  onSelect,
-  fontSize,
+  fontSize = 'md',
   onCycleFont,
-  lang,
+  lang = 'hi',
   onToggleLanguage,
-  darkMode,
+  darkMode = false,
   onToggleDarkMode,
 }) {
-  const [readProgress, setReadProgress] = useState(0);
-
-  useEffect(() => {
-    const updateProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      if (docHeight <= 0) {
-        setReadProgress(0);
-        return;
-      }
-      setReadProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
-    };
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
-    return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
-    };
-  }, [activeId, isPanchangPage, isKundaliPage, isExplorePage]);
+  const isHi = lang === 'hi';
+  const searchPlaceholder = isHi
+    ? 'खोजें: धर्म, पंचांग, गीता, ekadashi, jyotirling...'
+    : 'Search: Dharma, Panchang, Gita, Ekadashi, Jyotirlinga...';
 
   const fontLabel = fontSize === 'sm' ? 'अ-' : fontSize === 'lg' ? 'अ+' : 'अ';
-  const handleBrandClick = onGoHome || (() => onSelect('1-1'));
+
+  const navItems = [
+    {
+      id: 'panchang',
+      label: isHi ? 'पंचांग' : 'Panchang',
+      icon: Calendar,
+      active: isPanchangPage,
+      onClick: onOpenPanchang,
+    },
+    {
+      id: 'kundali',
+      label: isHi ? 'कुंडली' : 'Kundali',
+      icon: Sparkles,
+      active: isKundaliPage,
+      onClick: onOpenKundali,
+    },
+    {
+      id: 'explore',
+      label: isHi ? 'ज्ञान मानचित्र' : 'Explore',
+      icon: Compass,
+      active: isExplorePage,
+      onClick: onOpenExplore,
+    },
+  ];
 
   return (
-    <header className="sticky top-0 z-30 border-t-2 border-maroon dark:border-amber-500 bg-ivory/90 dark:bg-slatebg-deep/90 backdrop-blur-md border-b border-stone-200/80 dark:border-slatebg-border transition-colors print:hidden">
-      <div className="h-16 px-3 sm:px-5 flex items-center justify-between gap-3">
-        {/* Left: Menu + Brand + 4 Clean Hub Buttons */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenSidebar}
-            className="lg:hidden h-9 w-9 flex items-center justify-center rounded-xl hover:bg-stone-200/80 dark:hover:bg-slate-800 transition"
-            aria-label="मेनू खोलें"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={handleBrandClick}
-            className="flex items-center gap-2.5 text-left group"
-          >
-            <img
-              src="/logo.webp"
-              alt="सनातन ज्ञान कोष लोगो"
-              width={44}
-              height={44}
-              className="w-11 h-11 object-contain drop-shadow-xs group-hover:scale-105 transition-transform"
-            />
-            <div className="hidden sm:block">
-              <div className="font-serif font-bold text-[15px] leading-tight text-maroon dark:text-amber-300 tracking-tight">
-                सनातन ज्ञान कोष
-              </div>
-              <div className="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
-                संरचित डिजिटल विश्वकोश
-              </div>
-            </div>
-          </button>
-
-          <div className="hidden lg:flex items-center gap-1 pl-3 ml-1 border-l border-stone-200 dark:border-slate-800">
+    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip border-b border-stone-200 bg-white/95 text-stone-900 backdrop-blur-md transition-colors dark:border-slate-800 dark:bg-slate-950/95 dark:text-slate-100">
+      <div className="mx-auto w-full max-w-7xl px-3 py-2 sm:px-4 lg:px-6">
+        {/* Top Row: Menu + Brand + (Desktop Search & Nav) + Right Controls */}
+        <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2 lg:flex-nowrap lg:gap-4">
+          {/* Left: Sidebar Button + Brand */}
+          <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-initial">
             <button
               type="button"
-              onClick={handleBrandClick}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${
-                !activeId && !isPanchangPage && !isKundaliPage && !isExplorePage
-                  ? 'bg-parchment text-maroon dark:bg-slate-800 dark:text-amber-300 font-semibold'
-                  : 'text-stone-700 dark:text-stone-300 hover:bg-parchment hover:text-maroon dark:hover:bg-slate-800 dark:hover:text-amber-300'
-              }`}
+              onClick={onOpenSidebar}
+              aria-label={isHi ? 'मेनू खोलें' : 'Open menu'}
+              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-stone-200 p-1.5 text-stone-700 transition-colors hover:bg-stone-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              <Home className="w-3.5 h-3.5 text-maroon/80 dark:text-amber-400" />
-              मुख्य पृष्ठ
+              <Menu className="h-5 w-5" />
             </button>
 
             <button
               type="button"
-              onClick={onOpenPanchang}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${
-                isPanchangPage
-                  ? 'bg-parchment text-maroon dark:bg-slate-800 dark:text-amber-300 font-semibold'
-                  : 'text-stone-700 dark:text-stone-300 hover:bg-parchment hover:text-maroon dark:hover:bg-slate-800 dark:hover:text-amber-300'
-              }`}
+              onClick={onGoHome}
+              className="flex min-w-0 items-center gap-2 text-left focus:outline-none"
             >
-              <Calendar className="w-3.5 h-3.5 text-maroon/80 dark:text-amber-400" />
-              पंचांग
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenKundali}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${
-                isKundaliPage
-                  ? 'bg-parchment text-maroon dark:bg-slate-800 dark:text-amber-300 font-semibold'
-                  : 'text-stone-700 dark:text-stone-300 hover:bg-parchment hover:text-maroon dark:hover:bg-slate-800 dark:hover:text-amber-300'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-maroon/80 dark:text-amber-400" />
-              जन्म कुंडली
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenExplore}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${
-                isExplorePage
-                  ? 'bg-parchment text-maroon dark:bg-slate-800 dark:text-amber-300 font-semibold'
-                  : 'text-stone-700 dark:text-stone-300 hover:bg-parchment hover:text-maroon dark:hover:bg-slate-800 dark:hover:text-amber-300'
-              }`}
-            >
-              <Compass className="w-3.5 h-3.5 text-maroon/80 dark:text-amber-400" />
-              मानचित्र
+              <img
+                src="/logo.png"
+                alt="Sanatan Gyan Kosh"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+                className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
+              />
+              <span className="truncate text-sm font-bold tracking-tight text-amber-900 dark:text-amber-300 sm:text-base lg:text-lg">
+                {isHi ? 'सनातन ज्ञान कोष' : 'Sanatan Gyan Kosh'}
+              </span>
             </button>
           </div>
-        </div>
 
-        {/* Center: Command-Palette Full-Text Search Trigger */}
-        <button
-          type="button"
-          onClick={onOpenSearch}
-          className="relative flex-1 max-w-lg h-10 pl-10 pr-14 rounded-xl text-left text-sm bg-white/90 dark:bg-slatebg-card border border-stone-200/90 dark:border-slate-700 shadow-xs text-stone-400 hover:border-maroon/60 dark:hover:border-amber-500/70 transition flex items-center"
-        >
-          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <span className="truncate">
-            खोजें: धर्म, पंचांग, गीता, ekadashi, jyotirling...
-          </span>
-          <kbd className="hidden sm:inline-flex items-center gap-0.5 absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono font-medium text-stone-400 bg-stone-100 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-md">
-            Ctrl K
-          </kbd>
-        </button>
-
-        {/* Right: Clean Font / Language / Theme Controls */}
-        <div className="flex items-center p-1 rounded-xl bg-parchment/70 dark:bg-slatebg-card border border-stone-200/80 dark:border-slate-700/80 gap-0.5 shrink-0">
-          <button
-            type="button"
-            onClick={onCycleFont}
-            title={`फ़ॉन्ट आकार बदलें (वर्तमान: ${fontSize.toUpperCase()})`}
-            className="h-7 px-2 rounded-lg text-xs font-serif font-bold text-stone-700 dark:text-stone-200 hover:bg-white dark:hover:bg-slate-800 transition"
-          >
-            {fontLabel}
-          </button>
-
-          <span className="w-px h-4 bg-stone-300/80 dark:bg-slate-700" />
-
-          <button
-            type="button"
-            onClick={onToggleLanguage}
-            title="भाषा बदलें (हिन्दी / English)"
-            className="h-7 px-2 rounded-lg text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-white dark:hover:bg-slate-800 transition"
-          >
-            {lang === 'hi' ? 'EN' : 'हिन्दी'}
-          </button>
-
-          <span className="w-px h-4 bg-stone-300/80 dark:bg-slate-700" />
-
-          <button
-            type="button"
-            onClick={onToggleDarkMode}
-            title={darkMode ? 'लाइट मोड' : 'डार्क मोड'}
-            className="h-7 w-7 flex items-center justify-center rounded-lg text-stone-700 dark:text-amber-300 hover:bg-white dark:hover:bg-slate-800 transition"
-          >
-            {darkMode ? (
-              <Sun className="w-3.5 h-3.5" />
-            ) : (
-              <Moon className="w-3.5 h-3.5" />
+          {/* Right Controls: Font Size + Language + Theme */}
+          <div className="order-2 flex shrink-0 items-center gap-1.5 sm:gap-2 lg:order-4">
+            {onCycleFont && (
+              <button
+                type="button"
+                onClick={onCycleFont}
+                title={isHi ? 'फ़ॉन्ट आकार बदलें' : 'Change font size'}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-500/60 hover:text-amber-800 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-500/50 dark:hover:text-amber-300"
+              >
+                <Type className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{fontLabel}</span>
+              </button>
             )}
-          </button>
-        </div>
-      </div>
 
-      {/* Live 2px Reading Progress Bar */}
-      <div className="h-[2px] w-full bg-transparent overflow-hidden">
-        <div
-          className="h-full bg-gradient-to-r from-maroon via-amber-600 to-amber-400 transition-[width] duration-150 ease-out"
-          style={{ width: `${readProgress}%` }}
-        />
+            {onToggleLanguage && (
+              <button
+                type="button"
+                onClick={onToggleLanguage}
+                title={isHi ? 'Switch to English' : 'हिन्दी में बदलें'}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:border-amber-500/60 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-500/50"
+              >
+                <span className={isHi ? 'text-amber-600 dark:text-amber-400' : 'opacity-60'}>
+                  अ
+                </span>
+                <span className="h-3 w-px bg-amber-500/60" />
+                <span className={!isHi ? 'text-amber-600 dark:text-amber-400' : 'opacity-60'}>
+                  EN
+                </span>
+              </button>
+            )}
+
+            {onToggleDarkMode && (
+              <button
+                type="button"
+                onClick={onToggleDarkMode}
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="inline-flex shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-stone-50 p-1.5 text-amber-700 transition-colors hover:border-amber-500/60 dark:border-slate-700/80 dark:bg-slate-900 dark:text-amber-400 dark:hover:border-amber-500/50"
+              >
+                {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            )}
+          </div>
+
+          {/* Search Trigger: Full-width Row 2 on mobile, centered on lg+ */}
+          <div className="order-3 w-full min-w-0 lg:order-2 lg:max-w-md lg:flex-1">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-left text-xs text-stone-500 transition-colors hover:border-amber-500/60 dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-400 dark:hover:border-slate-600 sm:text-sm"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <Search className="h-4 w-4 shrink-0 text-stone-400 dark:text-slate-500" />
+                <span className="truncate">{searchPlaceholder}</span>
+              </span>
+              <kbd className="hidden shrink-0 rounded border border-stone-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-stone-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 xl:inline-block">
+                Ctrl K
+              </kbd>
+            </button>
+          </div>
+
+          {/* Quick Navigation: Compact 3-column grid on mobile, inline on lg+ */}
+          <nav
+            aria-label="Primary navigation"
+            className="order-4 grid w-full grid-cols-3 gap-1.5 lg:order-3 lg:flex lg:w-auto lg:shrink-0 lg:items-center lg:gap-1"
+          >
+            {navItems.map(({ id, label, icon: Icon, active, onClick }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={onClick}
+                className={`inline-flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors lg:px-2.5 ${
+                  active
+                    ? 'bg-amber-600 text-white dark:bg-amber-500 dark:text-slate-950'
+                    : 'bg-stone-100 text-stone-700 hover:bg-amber-100 hover:text-amber-900 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-amber-300'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{label}</span>
+              </button>
+            ))}
+          </nav>
+        </div>
       </div>
     </header>
   );
 }
+
+export default Header;

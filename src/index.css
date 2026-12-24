@@ -2,12 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-body {
-  line-height: 1.85;
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  body {
+    line-height: 1.85;
+    overflow-wrap: break-word;
+  }
 }
 
 /* Custom sleek scrollbar */
@@ -40,10 +61,12 @@ body {
   font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
   line-height: 1.9;
   letter-spacing: 0.01em;
+  overflow-wrap: break-word;
 }
 
 /* शीर्षक और संस्कृत श्लोकों के लिए (प्रामाणिक ग्रंथ-शैली) */
 .font-sanskrit-shloka {
   font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
   line-height: 2.05;
+  overflow-wrap: break-word;
 }
