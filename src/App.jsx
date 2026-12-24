@@ -311,6 +311,7 @@ function EncyclopediaShell({ view = 'article' }) {
             {isHome ? (
               <HomeHub
                 totalSubparts={flatSubparts.length}
+                lang={lang}
                 onSelect={handleSelect}
                 onOpenPanchang={handleOpenPanchang}
                 onOpenKundali={handleOpenKundali}

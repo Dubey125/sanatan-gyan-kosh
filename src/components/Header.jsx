@@ -63,7 +63,6 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip border-b border-stone-200 bg-white/95 text-stone-900 backdrop-blur-md transition-colors dark:border-slate-800 dark:bg-slate-950/95 dark:text-slate-100">
       <div className="mx-auto w-full max-w-7xl px-3 py-2 sm:px-4 lg:px-6">
-        {/* Top Row: Menu + Brand + (Desktop Search & Nav) + Right Controls */}
         <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2 lg:flex-nowrap lg:gap-4">
           {/* Left: Sidebar Button + Brand */}
           <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-initial">
@@ -89,7 +88,7 @@ export function Header({
                 }}
                 className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
               />
-              <span className="truncate text-sm font-bold tracking-tight text-amber-900 dark:text-amber-300 sm:text-base lg:text-lg">
+              <span className="notranslate truncate text-sm font-bold tracking-tight text-amber-900 dark:text-amber-300 sm:text-base lg:text-lg">
                 {isHi ? 'सनातन ज्ञान कोष' : 'Sanatan Gyan Kosh'}
               </span>
             </button>
@@ -102,7 +101,7 @@ export function Header({
                 type="button"
                 onClick={onCycleFont}
                 title={isHi ? 'फ़ॉन्ट आकार बदलें' : 'Change font size'}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-500/60 hover:text-amber-800 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-500/50 dark:hover:text-amber-300"
+                className="notranslate inline-flex shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-500/60 hover:text-amber-800 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-500/50 dark:hover:text-amber-300"
               >
                 <Type className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{fontLabel}</span>
@@ -114,7 +113,7 @@ export function Header({
                 type="button"
                 onClick={onToggleLanguage}
                 title={isHi ? 'Switch to English' : 'हिन्दी में बदलें'}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:border-amber-500/60 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-500/50"
+                className="notranslate inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:border-amber-500/60 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-500/50"
               >
                 <span className={isHi ? 'text-amber-600 dark:text-amber-400' : 'opacity-60'}>
                   अ
@@ -149,13 +148,13 @@ export function Header({
                 <Search className="h-4 w-4 shrink-0 text-stone-400 dark:text-slate-500" />
                 <span className="truncate">{searchPlaceholder}</span>
               </span>
-              <kbd className="hidden shrink-0 rounded border border-stone-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-stone-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 xl:inline-block">
+              <kbd className="notranslate hidden shrink-0 rounded border border-stone-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-stone-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 xl:inline-block">
                 Ctrl K
               </kbd>
             </button>
           </div>
 
-          {/* Quick Navigation: Compact 3-column grid on mobile, inline on lg+ */}
+          {/* Quick Navigation: 3-column grid on mobile, inline on lg+ */}
           <nav
             aria-label="Primary navigation"
             className="order-4 grid w-full grid-cols-3 gap-1.5 lg:order-3 lg:flex lg:w-auto lg:shrink-0 lg:items-center lg:gap-1"

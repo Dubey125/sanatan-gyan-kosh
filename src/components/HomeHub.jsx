@@ -36,6 +36,7 @@ const FEATURED_STARTERS = [
 
 export function HomeHub({
   totalSubparts,
+  lang = 'hi',
   onSelect,
   onOpenPanchang,
   onOpenKundali,
@@ -98,69 +99,71 @@ export function HomeHub({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-10 font-hindi-body">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10 font-hindi-body overflow-x-clip">
       {/* 1. Hero & Quick-Start Hub */}
-      <section className="relative overflow-hidden rounded-3xl border border-stone-200/90 dark:border-slatebg-border bg-gradient-to-br from-parchment via-ivory to-amber-50/70 dark:from-slatebg-card dark:via-slatebg-deep dark:to-amber-950/20 p-6 sm:p-10 shadow-sm">
-        <div className="grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-maroon/10 text-maroon dark:bg-amber-500/15 dark:text-amber-300 border border-maroon/20 dark:border-amber-500/30">
-              <Sparkles className="w-3.5 h-3.5" />
-              15 भाग • {totalSubparts} प्रमाणित अध्याय • 12+ लाख शब्द
+      <section className="relative w-full max-w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-stone-200/90 dark:border-slatebg-border bg-gradient-to-br from-parchment via-ivory to-amber-50/70 dark:from-slatebg-card dark:via-slatebg-deep dark:to-amber-950/20 p-4 sm:p-8 lg:p-10 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="min-w-0 lg:col-span-7 space-y-4 sm:space-y-5">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-2xl sm:rounded-full text-xs font-semibold leading-snug bg-maroon/10 text-maroon dark:bg-amber-500/15 dark:text-amber-300 border border-maroon/20 dark:border-amber-500/30">
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span className="break-words">
+                15 भाग • {totalSubparts} प्रमाणित अध्याय • 12+ लाख शब्द
+              </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-serif font-bold text-ink dark:text-stone-50 leading-tight">
-              सनातन ज्ञान कोष
+            <h1 className="notranslate text-2xl sm:text-4xl lg:text-5xl font-serif font-bold text-ink dark:text-stone-50 leading-tight break-words">
+              {lang === 'hi' ? 'सनातन ज्ञान कोष' : 'Sanatan Gyan Kosh'}
             </h1>
 
-            <p className="text-sm sm:text-base text-stone-700 dark:text-stone-300 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-stone-700 dark:text-stone-300 max-w-2xl leading-relaxed break-words">
               वेद, उपनिषद, षड्दर्शन, पुराण, रामायण, महाभारत, गीता, लाइव दैनिक पंचांग,
               वैदिक जन्म कुंडली और तीर्थ परंपरा का सुव्यवस्थित, स्रोत-प्रमाणित हिन्दी डिजिटल विश्वकोश।
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onSelect('1-1')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-maroon text-amber-50 text-sm font-semibold hover:bg-maroon-dark shadow-sm transition"
+                className="inline-flex max-w-full items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-maroon text-amber-50 text-sm font-semibold hover:bg-maroon-dark shadow-sm transition"
               >
-                <BookOpen className="w-4 h-4" />
-                भाग 1.1 से प्रारंभ करें
-                <ArrowRight className="w-4 h-4" />
+                <BookOpen className="w-4 h-4 shrink-0" />
+                <span>भाग 1.1 से प्रारंभ करें</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
               <button
                 type="button"
                 onClick={handleOpenPanchang}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/90 dark:bg-slatebg-card border border-stone-300 dark:border-slate-700 text-sm font-semibold text-stone-800 dark:text-stone-200 hover:border-maroon dark:hover:border-amber-500 transition"
+                className="inline-flex max-w-full items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white/90 dark:bg-slatebg-card border border-stone-300 dark:border-slate-700 text-sm font-semibold text-stone-800 dark:text-stone-200 hover:border-maroon dark:hover:border-amber-500 transition"
               >
-                <Calendar className="w-4 h-4 text-maroon dark:text-amber-400" />
-                दैनिक पंचांग
+                <Calendar className="w-4 h-4 shrink-0 text-maroon dark:text-amber-400" />
+                <span>दैनिक पंचांग</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleOpenKundali}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/90 dark:bg-slatebg-card border border-stone-300 dark:border-slate-700 text-sm font-semibold text-stone-800 dark:text-stone-200 hover:border-maroon dark:hover:border-amber-500 transition"
+                className="inline-flex max-w-full items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white/90 dark:bg-slatebg-card border border-stone-300 dark:border-slate-700 text-sm font-semibold text-stone-800 dark:text-stone-200 hover:border-maroon dark:hover:border-amber-500 transition"
               >
-                <Sparkles className="w-4 h-4 text-maroon dark:text-amber-400" />
-                जन्म कुंडली
+                <Sparkles className="w-4 h-4 shrink-0 text-maroon dark:text-amber-400" />
+                <span>जन्म कुंडली</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onSelect('1-6')}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/90 dark:bg-slatebg-card border border-stone-300 dark:border-slate-700 text-sm font-semibold text-stone-800 dark:text-stone-200 hover:border-maroon dark:hover:border-amber-500 transition"
+                className="inline-flex max-w-full items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white/90 dark:bg-slatebg-card border border-stone-300 dark:border-slate-700 text-sm font-semibold text-stone-800 dark:text-stone-200 hover:border-maroon dark:hover:border-amber-500 transition"
               >
-                <BookMarked className="w-4 h-4 text-maroon dark:text-amber-400" />
-                शब्दावली
+                <BookMarked className="w-4 h-4 shrink-0 text-maroon dark:text-amber-400" />
+                <span>शब्दावली</span>
               </button>
             </div>
           </div>
 
           {/* Right Quick-Start Card (Stateless) */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-white/90 dark:bg-slatebg-card/90 border border-stone-200 dark:border-slate-700 p-5 space-y-3 shadow-xs">
-              <div className="flex items-center justify-between">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="min-w-0 rounded-2xl bg-white/90 dark:bg-slatebg-card/90 border border-stone-200 dark:border-slate-700 p-4 sm:p-5 space-y-3 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-maroon dark:text-amber-400">
                   लोकप्रिय प्रारंभिक अध्याय
                 </span>
@@ -169,15 +172,15 @@ export function HomeHub({
                 </span>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 min-w-0">
                 {FEATURED_STARTERS.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => onSelect(item.id)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-parchment/70 dark:bg-slate-800/80 border border-stone-200/80 dark:border-slate-700 hover:border-maroon dark:hover:border-amber-500 text-left transition flex items-center justify-between gap-2 group"
+                    className="w-full min-w-0 px-3 sm:px-3.5 py-2.5 rounded-xl bg-parchment/70 dark:bg-slate-800/80 border border-stone-200/80 dark:border-slate-700 hover:border-maroon dark:hover:border-amber-500 text-left transition flex items-center justify-between gap-2 group"
                   >
-                    <span className="text-xs sm:text-sm font-semibold text-ink dark:text-stone-100 truncate">
+                    <span className="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-ink dark:text-stone-100 truncate">
                       <span className="font-mono text-maroon dark:text-amber-400 mr-2">
                         {item.code}
                       </span>
@@ -193,17 +196,17 @@ export function HomeHub({
       </section>
 
       {/* 2. Compact Live Today's Panchang Strip */}
-      <section className="rounded-2xl border border-stone-200 dark:border-slatebg-border bg-white dark:bg-slatebg-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
-        <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-          <div className="flex items-center gap-3">
+      <section className="w-full min-w-0 rounded-2xl border border-stone-200 dark:border-slatebg-border bg-white dark:bg-slatebg-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+        <div className="min-w-0 flex-1 flex flex-wrap items-center gap-3 sm:gap-5">
+          <div className="min-w-0 flex items-start sm:items-center gap-3">
             <span className="w-10 h-10 rounded-xl bg-maroon/10 dark:bg-amber-500/15 text-maroon dark:text-amber-300 flex items-center justify-center shrink-0">
               <Calendar className="w-5 h-5" />
             </span>
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-maroon dark:text-amber-400">
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-maroon dark:text-amber-400 break-words">
                 आज का पंचांग • {todayPanchang.location.name} ({todayPanchang.vara})
               </div>
-              <div className="text-sm sm:text-base font-serif font-bold text-ink dark:text-stone-100">
+              <div className="text-sm sm:text-base font-serif font-bold text-ink dark:text-stone-100 break-words">
                 {todayPanchang.masa}, {todayPanchang.paksha} {todayPanchang.tithi} • {todayPanchang.nakshatra} नक्षत्र
               </div>
             </div>
@@ -222,42 +225,45 @@ export function HomeHub({
         <button
           type="button"
           onClick={handleOpenPanchang}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon text-amber-50 text-xs font-semibold hover:bg-maroon-dark transition shrink-0"
+          className="inline-flex max-w-full items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon text-amber-50 text-xs font-semibold hover:bg-maroon-dark transition shrink-0"
         >
-          अपना शहर चुनें / पूर्ण पंचांग <ArrowRight className="w-3.5 h-3.5" />
+          <span>अपना शहर चुनें / पूर्ण पंचांग</span>
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </button>
       </section>
 
       {/* 3. आज का श्लोक + WhatsApp Parchment Quote-Card Exporter */}
-      <section className="rounded-3xl bg-parchment/85 dark:bg-amber-950/20 border-2 border-maroon/20 dark:border-amber-500/30 p-6 sm:p-8 space-y-5">
+      <section className="w-full min-w-0 rounded-2xl sm:rounded-3xl bg-parchment/85 dark:bg-amber-950/20 border-2 border-maroon/20 dark:border-amber-500/30 p-4 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-maroon text-amber-50 dark:bg-amber-500 dark:text-slate-950">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-maroon text-amber-50 dark:bg-amber-500 dark:text-slate-950 shrink-0">
               आज का श्लोक
             </span>
-            <span className="text-xs font-semibold text-maroon dark:text-amber-300">
-              • {currentShloka.theme}
+            <span className="text-xs font-semibold text-maroon dark:text-amber-300 break-words">
+              — {currentShloka.theme}
             </span>
           </div>
 
           <button
             type="button"
             onClick={handleNextShloka}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/80 dark:bg-slate-900/80 border border-stone-300 dark:border-slate-700 text-stone-700 dark:text-stone-200 hover:border-maroon dark:hover:border-amber-500 transition"
+            className="inline-flex max-w-full items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/80 dark:bg-slate-900/80 border border-stone-300 dark:border-slate-700 text-stone-700 dark:text-stone-200 hover:border-maroon dark:hover:border-amber-500 transition"
           >
-            <Shuffle className="w-3.5 h-3.5" />
-            अन्य श्लोक ({shlokaIdx + 1}/{DAILY_SHLOKAS.length})
+            <Shuffle className="w-3.5 h-3.5 shrink-0" />
+            <span>
+              अन्य श्लोक ({shlokaIdx + 1}/{DAILY_SHLOKAS.length})
+            </span>
           </button>
         </div>
 
-        <blockquote className="space-y-3 border-l-4 border-maroon dark:border-amber-500 pl-4 sm:pl-6">
-          <p className="font-sanskrit-shloka text-xl sm:text-2xl font-bold whitespace-pre-line text-ink dark:text-amber-100">
+        <blockquote className="min-w-0 space-y-3 border-l-4 border-maroon dark:border-amber-500 pl-3.5 sm:pl-6">
+          <p className="font-sanskrit-shloka text-lg sm:text-2xl font-bold whitespace-pre-line break-words text-ink dark:text-amber-100">
             {currentShloka.sanskrit}
           </p>
-          <p className="text-sm sm:text-base text-stone-800 dark:text-stone-200">
+          <p className="text-sm sm:text-base text-stone-800 dark:text-stone-200 break-words">
             <strong>अर्थ:</strong> {currentShloka.meaning}
           </p>
-          <footer className="text-xs font-semibold text-maroon dark:text-amber-400">
+          <footer className="text-xs font-semibold text-maroon dark:text-amber-400 break-words">
             — {currentShloka.source}
           </footer>
         </blockquote>
@@ -267,48 +273,49 @@ export function HomeHub({
             type="button"
             disabled={exporting}
             onClick={handleDownloadCard}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon text-amber-50 text-xs font-semibold hover:bg-maroon-dark transition disabled:opacity-60"
+            className="inline-flex max-w-full items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon text-amber-50 text-xs font-semibold hover:bg-maroon-dark transition disabled:opacity-60"
           >
-            <Download className="w-3.5 h-3.5" />
-            {exporting ? 'कार्ड बन रहा है...' : 'PNG कार्ड डाउनलोड करें'}
+            <Download className="w-3.5 h-3.5 shrink-0" />
+            <span>{exporting ? 'कार्ड बन रहा है...' : 'PNG कार्ड डाउनलोड करें'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleShareWhatsApp}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition"
+            className="inline-flex max-w-full items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition"
           >
-            <Share2 className="w-3.5 h-3.5" />
-            WhatsApp पर शेयर करें
+            <Share2 className="w-3.5 h-3.5 shrink-0" />
+            <span>WhatsApp पर शेयर करें</span>
           </button>
 
           <button
             type="button"
             onClick={() => onSelect(currentShloka.articleId)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slatebg-card border border-stone-300 dark:border-slate-700 text-xs font-semibold text-maroon dark:text-amber-300 hover:border-maroon dark:hover:border-amber-500 sm:ml-auto transition"
+            className="inline-flex max-w-full items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slatebg-card border border-stone-300 dark:border-slate-700 text-xs font-semibold text-maroon dark:text-amber-300 hover:border-maroon dark:hover:border-amber-500 sm:ml-auto transition"
           >
-            संबंधित अध्याय पढ़ें <ArrowRight className="w-3.5 h-3.5" />
+            <span>संबंधित अध्याय पढ़ें</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>
       </section>
 
       {/* 4. Guided Learning Tracks */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Compass className="w-5 h-5 text-maroon dark:text-amber-400" />
-          <h2 className="text-2xl font-serif font-bold text-ink dark:text-stone-100">
+      <section className="w-full min-w-0 space-y-4">
+        <div className="flex items-center gap-2 min-w-0">
+          <Compass className="w-5 h-5 shrink-0 text-maroon dark:text-amber-400" />
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-ink dark:text-stone-100 break-words">
             निर्देशित अध्ययन मार्ग (Guided Learning Tracks)
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {GUIDED_TRACKS.map((track) => (
             <div
               key={track.id}
-              className="rounded-2xl border border-stone-200 dark:border-slatebg-border bg-white dark:bg-slatebg-card p-5 flex flex-col justify-between gap-4 hover:border-maroon/60 dark:hover:border-amber-500/60 transition shadow-xs"
+              className="min-w-0 rounded-2xl border border-stone-200 dark:border-slatebg-border bg-white dark:bg-slatebg-card p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-maroon/60 dark:hover:border-amber-500/60 transition shadow-xs"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="space-y-2.5 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
                     className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white bg-gradient-to-r ${track.accent}`}
                   >
@@ -319,10 +326,10 @@ export function HomeHub({
                   </span>
                 </div>
 
-                <h3 className="text-lg font-serif font-bold text-ink dark:text-stone-100">
+                <h3 className="text-lg font-serif font-bold text-ink dark:text-stone-100 break-words">
                   {track.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 break-words">
                   {track.subtitle}
                 </p>
               </div>
@@ -333,7 +340,8 @@ export function HomeHub({
                   onClick={() => onSelect(track.chapterIds[0])}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-maroon dark:text-amber-300 hover:underline"
                 >
-                  यह मार्ग प्रारंभ करें <ArrowRight className="w-3.5 h-3.5" />
+                  <span>यह मार्ग प्रारंभ करें</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </button>
               </div>
             </div>
@@ -342,11 +350,11 @@ export function HomeHub({
       </section>
 
       {/* 5. Complete 15-Part Curriculum Grid */}
-      <section className="space-y-4">
+      <section className="w-full min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-maroon dark:text-amber-400" />
-            <h2 className="text-2xl font-serif font-bold text-ink dark:text-stone-100">
+          <div className="flex items-center gap-2 min-w-0">
+            <Layers className="w-5 h-5 shrink-0 text-maroon dark:text-amber-400" />
+            <h2 className="text-xl sm:text-2xl font-serif font-bold text-ink dark:text-stone-100 break-words">
               संपूर्ण 15-भाग विश्वकोश पाठ्यक्रम
             </h2>
           </div>
@@ -355,7 +363,7 @@ export function HomeHub({
           </span>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {CURRICULUM.map((part) => {
             const subparts = part.subparts || [];
             const firstSubId = subparts[0]?.id;
@@ -363,11 +371,11 @@ export function HomeHub({
             return (
               <div
                 key={part.id}
-                className="rounded-2xl border border-stone-200 dark:border-slatebg-border bg-white dark:bg-slatebg-card p-5 flex flex-col justify-between gap-4 hover:border-maroon dark:hover:border-amber-500 transition shadow-xs"
+                className="min-w-0 rounded-2xl border border-stone-200 dark:border-slatebg-border bg-white dark:bg-slatebg-card p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-maroon dark:hover:border-amber-500 transition shadow-xs"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="w-8 h-8 rounded-xl bg-maroon text-amber-50 dark:bg-amber-500/20 dark:text-amber-300 text-sm font-bold flex items-center justify-center">
+                    <span className="w-8 h-8 shrink-0 rounded-xl bg-maroon text-amber-50 dark:bg-amber-500/20 dark:text-amber-300 text-sm font-bold flex items-center justify-center">
                       {part.number}
                     </span>
                     <span className="text-[11px] font-semibold text-stone-500 dark:text-stone-400">
@@ -375,24 +383,24 @@ export function HomeHub({
                     </span>
                   </div>
 
-                  <div>
-                    <h3 className="font-serif font-bold text-base sm:text-lg text-ink dark:text-stone-100 leading-snug">
+                  <div className="min-w-0">
+                    <h3 className="font-serif font-bold text-base sm:text-lg text-ink dark:text-stone-100 leading-snug break-words">
                       {part.titleHi}
                     </h3>
                     {part.titleEn && (
-                      <div className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+                      <div className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 break-words">
                         {part.titleEn}
                       </div>
                     )}
                   </div>
 
-                  <div className="space-y-1 pt-1">
+                  <div className="space-y-1 pt-1 min-w-0">
                     {subparts.slice(0, 3).map((sub) => (
                       <button
                         key={sub.id}
                         type="button"
                         onClick={() => onSelect(sub.id)}
-                        className="w-full text-left text-xs text-stone-600 dark:text-stone-300 hover:text-maroon dark:hover:text-amber-300 truncate block py-0.5"
+                        className="w-full min-w-0 text-left text-xs text-stone-600 dark:text-stone-300 hover:text-maroon dark:hover:text-amber-300 truncate block py-0.5"
                       >
                         <span className="opacity-60 mr-1.5">{sub.code}</span>
                         {sub.titleHi}
@@ -406,10 +414,10 @@ export function HomeHub({
                     <button
                       type="button"
                       onClick={() => onSelect(firstSubId)}
-                      className="w-full inline-flex items-center justify-between text-xs font-bold text-maroon dark:text-amber-300 hover:underline"
+                      className="w-full inline-flex items-center justify-between gap-2 text-xs font-bold text-maroon dark:text-amber-300 hover:underline"
                     >
                       <span>भाग {part.number} खोलें</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </button>
                   </div>
                 )}

@@ -70,3 +70,26 @@
   line-height: 2.05;
   overflow-wrap: break-word;
 }
+
+/* Hide Google Translate top banner without breaking .goog-te-combo */
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+iframe.skiptranslate,
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+
+/* Allow translated <font> tags to wrap on narrow screens */
+font {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
