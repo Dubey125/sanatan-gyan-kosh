@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.85;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 83, 9, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 83, 9, 0.6);
+}
+
+/* Right-side Table of Contents scrollbar */
+.toc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 113, 108, 0.35) transparent;
+}
+
+/* मुख्य लेख और सरल पठन के लिए (कम आँख थकान, साफ़ मात्राएँ) */
+.font-hindi-body {
+  font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+
+/* शीर्षक और संस्कृत श्लोकों के लिए (प्रामाणिक ग्रंथ-शैली) */
+.font-sanskrit-shloka {
+  font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
+  line-height: 2.05;
+}

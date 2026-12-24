@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sanatan-gyan-kosh.pages.dev/sitemap.xml

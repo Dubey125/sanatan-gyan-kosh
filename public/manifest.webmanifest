@@ -1,0 +1,47 @@
+{
+  "name": "सनातन ज्ञान कोष — संरचित डिजिटल विश्वकोश",
+  "short_name": "सनातन ज्ञान कोष",
+  "description": "वेद, उपनिषद, दर्शन, पुराण, रामायण, महाभारत, गीता, लाइव दैनिक पंचांग एवं वैदिक जन्म कुंडली का 15-भाग हिन्दी डिजिटल विश्वकोश।",
+  "lang": "hi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#7F1D1D",
+  "background_color": "#FCFBF7",
+  "categories": ["education", "books", "reference"],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "दैनिक पंचांग",
+      "short_name": "पंचांग",
+      "url": "/panchang",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "वैदिक जन्म कुंडली",
+      "short_name": "कुंडली",
+      "url": "/kundali",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "तीर्थ एवं ज्ञान मानचित्र",
+      "short_name": "मानचित्र",
+      "url": "/explore",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    }
+  ]
+}

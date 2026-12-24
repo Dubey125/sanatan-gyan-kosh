@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>सनातन ज्ञान कोष — संरचित डिजिटल विश्वकोश</title>
+    <meta
+      name="description"
+      content="वेद, उपनिषद, दर्शन, पुराण, रामायण, महाभारत, गीता, लाइव दैनिक पंचांग, वैदिक जन्म कुंडली और तीर्थ परंपरा का 15-भाग संरचित हिन्दी डिजिटल विश्वकोश।"
+    />
+    <meta name="theme-color" content="#7F1D1D" />
+
+    <!-- OpenGraph / WhatsApp / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:site_name" content="सनातन ज्ञान कोष" />
+    <meta property="og:title" content="सनातन ज्ञान कोष — संरचित डिजिटल विश्वकोश" />
+    <meta
+      property="og:description"
+      content="15 भाग, 197 प्रमाणित अध्याय, लाइव दैनिक पंचांग, वैदिक जन्म कुंडली (36 गुण मिलान सहित) और इंटरैक्टिव तीर्थ मानचित्र।"
+    />
+    <meta property="og:image" content="/logo-512.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Icons & PWA Manifest -->
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Devanagari Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-ivory text-ink dark:bg-slatebg-deep dark:text-stone-100 antialiased selection:bg-amber-200 selection:text-stone-900">
+    <div id="root"></div>
+
+    <!-- Google Translate mount safely inside body -->
+    <div id="google_translate_element" style="display: none;"></div>
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          { pageLanguage: 'hi', includedLanguages: 'hi,en', autoDisplay: false },
+          'google_translate_element'
+        );
+      }
+    </script>
+    <script
+      defer
+      src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
