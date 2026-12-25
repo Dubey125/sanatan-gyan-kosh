@@ -93,3 +93,9 @@ font {
   max-width: 100%;
   overflow-wrap: break-word;
 }
+
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}

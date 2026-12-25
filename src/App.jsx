@@ -266,7 +266,7 @@ function EncyclopediaShell({ view = 'article' }) {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full flex flex-col overflow-x-clip">
+    <div className="min-h-[100dvh] w-full max-w-full flex flex-col overflow-x-clip">
       <Header
         activeId={activeId}
         isPanchangPage={isPanchang}
