@@ -99,3 +99,27 @@ font {
     font-size: 16px;
   }
 }
+
+/* Disable Google Translate blue auto-highlight on hover/tap */
+.goog-text-highlight,
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+  background-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.VIpgJd-yAWNEb-L7lbkb {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Prevent accidental text selection on UI buttons/nav tabs */
+header button,
+nav button {
+  -webkit-user-select: none;
+  user-select: none;
+}

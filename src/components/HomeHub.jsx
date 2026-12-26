@@ -196,13 +196,13 @@ export function HomeHub({
       </section>
 
       {/* 2. Compact Live Today's Panchang Strip */}
-      <section className="w-full min-w-0 rounded-2xl border border-stone-200 dark:border-slatebg-border bg-white dark:bg-slatebg-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
-        <div className="min-w-0 flex-1 flex flex-wrap items-center gap-3 sm:gap-5">
-          <div className="min-w-0 flex items-start sm:items-center gap-3">
+      <section className="w-full min-w-0 rounded-2xl border border-stone-200 dark:border-slatebg-border bg-white dark:bg-slatebg-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+        <div className="w-full min-w-0 lg:flex-1 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-5">
+          <div className="w-full sm:w-auto min-w-0 flex items-start sm:items-center gap-3">
             <span className="w-10 h-10 rounded-xl bg-maroon/10 dark:bg-amber-500/15 text-maroon dark:text-amber-300 flex items-center justify-center shrink-0">
               <Calendar className="w-5 h-5" />
             </span>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="text-[11px] font-bold uppercase tracking-wider text-maroon dark:text-amber-400 break-words">
                 आज का पंचांग • {todayPanchang.location.name} ({todayPanchang.vara})
               </div>
@@ -225,7 +225,7 @@ export function HomeHub({
         <button
           type="button"
           onClick={handleOpenPanchang}
-          className="inline-flex max-w-full items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon text-amber-50 text-xs font-semibold hover:bg-maroon-dark transition shrink-0"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-maroon text-amber-50 text-xs font-semibold hover:bg-maroon-dark transition shrink-0"
         >
           <span>अपना शहर चुनें / पूर्ण पंचांग</span>
           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
